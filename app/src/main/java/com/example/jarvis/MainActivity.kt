@@ -174,7 +174,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun callClaude(prompt: String): String {
-        val body = JSONObject().put("model", "claude-3-5-haiku-latest").put("max_tokens", 700)
+        val body = JSONObject().put("model", "claude-haiku-4-5-20251001").put("max_tokens", 700)
             .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", prompt)))
         val response = request("https://api.anthropic.com/v1/messages", "POST", body.toString(),
             mapOf("x-api-key" to apiKey, "anthropic-version" to "2023-06-01"))
